@@ -1,87 +1,80 @@
-# Active Context: Next.js Starter Template
+# Active Context: Tax Notice Agent MVP
 
 ## Current State
 
-**Template Status**: ✅ Ready for development
+**Project Status**: Phase 0 - Foundation in progress
 
-The template is a clean Next.js 16 starter with TypeScript and Tailwind CSS 4. It's ready for AI-assisted expansion to build any type of application.
+The project is being built as a modular monorepo with:
+- Python FastAPI backend (`apps/api`)
+- Next.js frontend (`apps/web`)
+- Modular packages for domain-specific functionality
 
 ## Recently Completed
 
-- [x] Base Next.js 16 setup with App Router
-- [x] TypeScript configuration with strict mode
-- [x] Tailwind CSS 4 integration
-- [x] ESLint configuration
-- [x] Memory bank documentation
-- [x] Recipe system for common features
+- [x] Initial Python/FastAPI backend project setup
+- [x] PostgreSQL database models with SQLAlchemy 2.x
+- [x] Core domain models (Notice, Document, NoticeIssue, EvidenceSpan, etc.)
+- [x] API routes (health, notices, documents, knowledge)
+- [x] Docker and docker-compose setup
+- [x] Configuration management with Pydantic Settings
 
 ## Current Structure
 
-| File/Directory | Purpose | Status |
-|----------------|---------|--------|
-| `src/app/page.tsx` | Home page | ✅ Ready |
-| `src/app/layout.tsx` | Root layout | ✅ Ready |
-| `src/app/globals.css` | Global styles | ✅ Ready |
-| `.kilocode/` | AI context & recipes | ✅ Ready |
-
-## Current Focus
-
-The template is ready. Next steps depend on user requirements:
-
-1. What type of application to build
-2. What features are needed
-3. Design/branding preferences
-
-## Quick Start Guide
-
-### To add a new page:
-
-Create a file at `src/app/[route]/page.tsx`:
-```tsx
-export default function NewPage() {
-  return <div>New page content</div>;
-}
+```
+/apps
+  /api                    # FastAPI backend
+    /src
+      /core               # Config, Database, Models, Logging
+      /api/v1             # API Routes and Schemas
+    pyproject.toml
+    Dockerfile
+    config.toml
+  /web                    # Next.js frontend (to be built)
+/packages                 # Modular packages (to be filled)
+/infrastructure           # Docker, Terraform configs
+docker-compose.yml
 ```
 
-### To add components:
+## Quick Start (Backend Only)
 
-Create `src/components/` directory and add components:
-```tsx
-// src/components/ui/Button.tsx
-export function Button({ children }: { children: React.ReactNode }) {
-  return <button className="px-4 py-2 bg-blue-600 text-white rounded">{children}</button>;
-}
+### Prerequisites
+- Python 3.12
+- PostgreSQL (or Docker)
+
+### Run Locally
+```bash
+cd apps/api
+pip install -r requirements.txt  # or use poetry
+uvicorn apps.api.src.main:app --reload
 ```
 
-### To add a database:
-
-Follow `.kilocode/recipes/add-database.md`
-
-### To add API routes:
-
-Create `src/app/api/[route]/route.ts`:
-```tsx
-import { NextResponse } from "next/server";
-
-export async function GET() {
-  return NextResponse.json({ message: "Hello" });
-}
+### With Docker
+```bash
+docker-compose up -d
 ```
 
-## Available Recipes
+## Available API Endpoints
 
-| Recipe | File | Use Case |
-|--------|------|----------|
-| Add Database | `.kilocode/recipes/add-database.md` | Data persistence with Drizzle + SQLite |
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | /api/v1/health | Health check |
+| POST | /api/v1/notices | Create notice |
+| GET | /api/v1/notices | List notices |
+| GET | /api/v1/notices/{id} | Get notice |
+| POST | /api/v1/documents/upload | Upload document |
+| POST | /api/v1/knowledge/sources | Create knowledge source |
 
-## Pending Improvements
+## Pending Work
 
-- [ ] Add more recipes (auth, email, etc.)
-- [ ] Add example components
-- [ ] Add testing setup recipe
+- [ ] Phase 1: Document ingestion and PDF extraction
+- [ ] Phase 2: OCR abstraction for scanned documents
+- [ ] Phase 3: Notice parsing and metadata extraction
+- [ ] Phase 4: Multi-issue segmentation
+- [ ] Phase 5-11: Continue with remaining phases
 
 ## Session History
 
 | Date | Changes |
 |------|---------|
-| Initial | Template created with base setup |
+| Initial | Base Next.js template started |
+| Today | Phase 0 foundation - backend setup complete |

@@ -1,0 +1,33 @@
+[DEFAULT]
+debug = false
+
+[database]
+url = postgresql+asyncpg://postgres:postgres@localhost:5432/tax_notice_agent
+url_sync = postgresql+psycopg2://postgres:postgres@localhost:5432/tax_notice_agent
+
+[redis]
+url = redis://localhost:6379/0
+
+[app]
+host = 0.0.0.0
+port = 8000
+title = "Tax Notice Agent API"
+description = "AI-powered assistant for Chartered Accountants"
+version = "0.1.0
+
+[storage]
+upload_dir = ./uploads
+
+[llm]
+provider = openai
+model = gpt-4o-mini
+temperature = 0.1
+max_tokens = 2000
+
+[kanoon]
+api_key = ""
+base_url = https://api.indiankanoon.com
+
+[logging]
+level = INFO
+format = json
